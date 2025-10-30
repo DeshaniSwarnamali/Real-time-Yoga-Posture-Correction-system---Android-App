@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Camera preview view for displaying the live camera feed -->
+    <androidx.camera.view.PreviewView
+        android:id="@+id/previewView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:implementationMode="performance"
+        app:scaleType="fillCenter" /> <!-- Scales the preview to fill the view while keeping aspect ratio -->
+
+    <!-- Custom overlay view for drawing pose landmarks, angles, and status text -->
+    <com.example.task_16.ui.OverlayViewDoubleLegRaise
+        android:id="@+id/overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clickable="false" />
+
+    <TextView
+        android:id="@+id/tvPoseName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_margin="24dp"
+        android:text="Double Leg"
+        android:textSize="26sp"
+        android:textColor="#81C784"
+        android:textStyle="bold"
+        android:elevation="10dp"
+        android:shadowColor="#80000000"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="6" />
+    <TextView
+        android:id="@+id/tvPoseName2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_margin="24dp"
+        android:paddingTop="34dp"
+        android:text="Raise Pose"
+        android:textSize="26sp"
+        android:textColor="#81C784"
+        android:textStyle="bold"
+        android:elevation="10dp"
+        android:shadowColor="#80000000"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="6" />
+
+    <ImageButton
+        android:id="@+id/btnSwitchCamera"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:layout_gravity="end|bottom"
+        android:layout_margin="24dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/switch_camera"
+        android:src="@drawable/flip"
+        android:scaleType="centerInside"
+        android:padding="12dp"
+        app:tint="#81C784" />
+
+</FrameLayout>
+
+<!--
+  Summary:
+  - FrameLayout contains the camera preview, pose overlay, exercise name, and switch camera button.
+  - PreviewView shows the live camera feed.
+  - OverlayViewPlank draws detected skeleton and feedback.
+  - TextView displays exercise name at top-right.
+  - ImageButton allows switching front/back camera.
+-->
